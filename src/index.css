@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  /* Native smooth scrolling is the fallback; Lenis takes over when it is running. */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink font-sans text-bone antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  ::selection {
+    @apply bg-marigold text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-marigold ring-offset-2 ring-offset-ink;
+  }
+}
+
+@layer components {
+  /* Fixed film-grain layer. Lives on a fixed pseudo-element so it never repaints on scroll. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Velvet stage-curtain texture used by the hero reveal. */
+  .velvet {
+    background-color: #3a0d16;
+    background-image:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 30%, rgba(0, 0, 0, 0.45)),
+      repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.42) 0px,
+        rgba(255, 255, 255, 0.05) 22px,
+        rgba(0, 0, 0, 0.28) 44px,
+        rgba(0, 0, 0, 0.5) 64px
+      );
+  }
+
+  /* Scalloped bottom edge for the hero pelmet (the curtain valance across the top of a stage). */
+  .pelmet {
+    -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent 15px, #000 16px);
+    mask-image: radial-gradient(circle at 50% 100%, transparent 15px, #000 16px);
+    -webkit-mask-size: 40px 100%;
+    mask-size: 40px 100%;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+  }
+
+  /* Jaali dot lattice used behind rental items that do not have a photo yet. */
+  .jaali {
+    background-image:
+      radial-gradient(circle at 50% 40%, rgba(232, 162, 63, 0.22), transparent 60%),
+      radial-gradient(circle, rgba(232, 162, 63, 0.16) 1.4px, transparent 1.6px);
+    background-size:
+      100% 100%,
+      22px 22px;
+  }
+
+  /* Small scallops for section edges, echoing the hero pelmet. */
+  .scallop-edge {
+    -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent 9px, #000 10px);
+    mask-image: radial-gradient(circle at 50% 100%, transparent 9px, #000 10px);
+    -webkit-mask-size: 26px 100%;
+    mask-size: 26px 100%;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+  }
+
+  /* Hollow display lettering used as large background type. */
+  .outline-type {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 236, 227, 0.09);
+  }
+
+  /* Field of jaali dots that fades out toward the edges. */
+  .jaali-field {
+    background-image: radial-gradient(circle, rgba(232, 162, 63, 0.22) 1.3px, transparent 1.5px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+    mask-image: radial-gradient(closest-side, #000, transparent);
+  }
+
+  .drift-a {
+    animation: drift-a 28s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .drift-b {
+    animation: drift-b 34s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12vw, 10vh, 0) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-10vw, -12vh, 0) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-a,
+  .drift-b {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0c10;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2630;
+  border-radius: 999px;
+  border: 2px solid #0e0c10;
+}
