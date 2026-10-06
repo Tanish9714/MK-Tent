@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Video renders made with /brag (kept outside the repo in "../MK Tent - brag videos")
+brag-output*/

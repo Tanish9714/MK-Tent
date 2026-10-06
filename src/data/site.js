@@ -10,6 +10,7 @@ import thronesDetail from '../assets/images/details/thrones.jpg';
 import swanDetail from '../assets/images/details/swan.jpg';
 import statuesDetail from '../assets/images/details/statues.jpg';
 import rajmahalArch from '../assets/images/details/rajmahal-arch.jpg';
+import processFilm from '../assets/video/mk-tent-truck-to-stage.mp4';
 import { BowlSteam, Crown } from '@phosphor-icons/react';
 
 // Business details live here so they only need changing in one place.
@@ -140,6 +141,10 @@ export const RENTALS = [
 ];
 
 export const PROCESS_IMAGE = rajmahalArch;
+// Short film of a full job, from loading the truck to clearing the site.
+export const PROCESS_FILM = processFilm;
+// Poster: the Rajmahal stage dressed in rani pink.
+export const PROCESS_FILM_POSTER = pinkDrape;
 export const FEATURE_IMAGE = chariot;
 
 export const GALLERY = [

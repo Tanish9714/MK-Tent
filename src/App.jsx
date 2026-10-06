@@ -8,6 +8,7 @@ import ServicesBento from './components/ServicesBento';
 import ChariotFeature from './components/ChariotFeature';
 import ScrollProgress from './components/ScrollProgress';
 import RentalProcess from './components/RentalProcess';
+import ProcessFilm from './components/ProcessFilm';
 import HeritageGallery from './components/HeritageGallery';
 import InquirySection from './components/InquirySection';
 import EnquiryBar from './components/EnquiryBar';
@@ -70,6 +71,7 @@ export default function App() {
         <ServicesBento picked={picked} togglePick={togglePick} />
         <ChariotFeature picked={picked} togglePick={togglePick} />
         <RentalProcess />
+        <ProcessFilm />
         <HeritageGallery />
         <InquirySection picked={picked} togglePick={togglePick} clearPicked={() => setPicked([])} />
       </main>
